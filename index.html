@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأستاذ الدكتور محمد سلمان فياض الخزاعلة | الموقع الأكاديمي الرسمي</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0F172A', light: '#1E293B', soft: '#334155' },
+            gold: { DEFAULT: '#C5A059', light: '#D9BC7E', dark: '#9F7E3D', soft: '#FBF7EE' },
+            offwhite: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .hero-pattern {
+      background-color: #0F172A;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .articles-strip::-webkit-scrollbar { height: 6px; }
+    .articles-strip::-webkit-scrollbar-track { background: #E2E8F0; border-radius: 9999px; }
+    .articles-strip::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 9999px; }
+    .fade-in { animation: fadeIn 0.35s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      #view-cv { display: block !important; padding: 0 !important; }
+      #cv-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-gold/30 shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <button onclick="switchView('home')" class="flex items-center gap-3 text-right group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-graduation-cap text-xl"></i>
+          </div>
+          <div>
+            <div id="nav-brand-name" class="text-white font-bold text-base sm:text-lg leading-tight">أ.د. محمد سلمان الخزاعلة</div>
+            <div id="nav-brand-specialty" class="text-gold text-xs font-medium">أستاذ دكتور في أصول التربية</div>
+          </div>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-2">
+          <button data-nav="home" onclick="switchView('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition text-white bg-gold/20 border border-gold/40">
+            <i class="fa-solid fa-house ml-1.5"></i> الرئيسية
+          </button>
+          <button data-nav="blog" onclick="switchView('blog')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition text-slate-200 hover:text-white hover:bg-navy-light border border-transparent">
+            <i class="fa-solid fa-newspaper ml-1.5"></i> المدونة والمقالات
+          </button>
+          <button data-nav="cv" onclick="switchView('cv')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition text-slate-200 hover:text-white hover:bg-navy-light border border-transparent">
+            <i class="fa-solid fa-id-card ml-1.5"></i> السيرة الذاتية
+          </button>
+          <button onclick="goToPlatforms()" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition text-slate-200 hover:text-white hover:bg-navy-light border border-transparent">
+            <i class="fa-solid fa-globe ml-1.5"></i> المنصات الأكاديمية
+          </button>
+        </nav>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-navy-light focus:outline-none" aria-label="القائمة">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-navy border-t border-slate-800 px-4 py-3 space-y-2">
+      <button onclick="switchView('home'); toggleMobileMenu();" class="w-full text-right px-4 py-3 rounded-lg text-slate-100 hover:bg-navy-light flex items-center gap-3 font-medium">
+        <i class="fa-solid fa-house text-gold w-5"></i> الرئيسية
+      </button>
+      <button onclick="switchView('blog'); toggleMobileMenu();" class="w-full text-right px-4 py-3 rounded-lg text-slate-100 hover:bg-navy-light flex items-center gap-3 font-medium">
+        <i class="fa-solid fa-newspaper text-gold w-5"></i> المدونة والمقالات
+      </button>
+      <button onclick="switchView('cv'); toggleMobileMenu();" class="w-full text-right px-4 py-3 rounded-lg text-slate-100 hover:bg-navy-light flex items-center gap-3 font-medium">
+        <i class="fa-solid fa-id-card text-gold w-5"></i> السيرة الذاتية
+      </button>
+      <button onclick="goToPlatforms(); toggleMobileMenu();" class="w-full text-right px-4 py-3 rounded-lg text-slate-100 hover:bg-navy-light flex items-center gap-3 font-medium">
+        <i class="fa-solid fa-globe text-gold w-5"></i> المنصات الأكاديمية
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <section id="view-home" class="view-section fade-in">
+      <div class="hero-pattern text-white py-14 sm:py-20 border-b-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div class="shrink-0 relative">
+              <div class="w-52 h-64 sm:w-64 sm:h-72 rounded-2xl p-1.5 bg-gradient-to-br from-gold via-amber-200 to-gold-dark shadow-2xl">
+                <div class="w-full h-full rounded-xl overflow-hidden bg-navy-light flex items-center justify-center">
+                  <img
+                    id="hero-photo"
+                    src="https://placehold.co/400x480/1E293B/C5A059?text=أ.د.+محمد+الخزاعلة"
+                    alt="الأستاذ الدكتور محمد سلمان فياض الخزاعلة"
+                    class="w-full h-full object-cover"
+                    onerror="this.src='https://placehold.co/400x480/1E293B/C5A059?text=أ.د.+محمد+الخزاعلة'"
+                  />
+                </div>
+              </div>
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gold text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                <i class="fa-solid fa-award ml-1"></i> عضو هيئة تدريس وباحث
+              </div>
+            </div>
+
+            <div class="text-center md:text-right flex-1">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-sm font-medium mb-4">
+                الموقع الأكاديمي والمدونة الرسمية
+              </span>
+              <h1 id="hero-name" class="font-amiri text-3xl sm:text-5xl font-bold text-white leading-snug mb-3">
+                الأستاذ الدكتور محمد سلمان فياض الخزاعلة
+              </h1>
+              <h2 id="hero-specialty" class="text-xl sm:text-2xl font-bold text-gold mb-5">
+                أستاذ دكتور في أصول التربية
+              </h2>
+              <p id="hero-bio" class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto md:mx-0">
+                أكاديمي وباحث متخصص في أصول التربية وفلسفة التعليم العالي وحوكمته، له إسهامات بحثية واسعة في المجلات المحكّمة العالمية، إلى جانب كتابة المقالات الفكرية والتربوية والشعر العربي الأصيل.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-navy flex items-center gap-2.5">
+              <span class="w-1.5 h-8 bg-gold rounded-full inline-block"></span>
+              أحدث المقالات المنشورة
+            </h2>
+            <p class="text-slate-500 text-sm mt-1">أحدث ما كُتب على المدونة — انقر على أي مقال لقراءته كاملاً</p>
+          </div>
+          <button onclick="switchView('blog')" class="text-gold-dark hover:text-navy font-bold text-sm flex items-center gap-1.5 transition">
+            عرض جميع المقالات <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+        <div id="home-articles-strip" class="articles-strip flex md:grid md:grid-cols-3 gap-5 overflow-x-auto pb-4 snap-x"></div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <button onclick="switchView('cv')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-lg shadow-md hover:shadow-xl transition flex items-center justify-center gap-3 border border-gold/40">
+            <i class="fa-solid fa-file-lines text-gold text-xl"></i>
+            اضغط هنا للسيرة الذاتية
+          </button>
+          <button onclick="switchView('blog')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-l from-gold-dark to-gold hover:opacity-95 text-white font-bold text-lg shadow-md hover:shadow-xl transition flex items-center justify-center gap-3">
+            <i class="fa-solid fa-pen-nib text-xl"></i>
+            المقالات والمدونة
+          </button>
+        </div>
+      </div>
+
+      <div id="platforms-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-8">
+          <h2 class="font-amiri text-3xl font-bold text-navy mb-2">المنصات الأكاديمية والبحثية</h2>
+          <p class="text-slate-600">تصفّح الملفات العلمية الموثقة في قواعد البيانات العالمية</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+          <div class="flex flex-wrap border-b border-slate-200 bg-slate-50">
+            <button onclick="switchAcademicTab('scholar')" id="tab-btn-scholar" class="acad-tab-btn flex-1 min-w-[140px] py-4 px-5 font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-b-4 border-gold text-navy bg-white transition">
+              <i class="fa-brands fa-google text-gold"></i> Google Scholar
+            </button>
+            <button onclick="switchAcademicTab('researchgate')" id="tab-btn-researchgate" class="acad-tab-btn flex-1 min-w-[140px] py-4 px-5 font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-b-4 border-transparent text-slate-600 hover:text-navy transition">
+              <i class="fa-brands fa-researchgate text-teal-600"></i> ResearchGate
+            </button>
+            <button onclick="switchAcademicTab('orcid')" id="tab-btn-orcid" class="acad-tab-btn flex-1 min-w-[140px] py-4 px-5 font-bold text-sm sm:text-base flex items-center justify-center gap-2 border-b-4 border-transparent text-slate-600 hover:text-navy transition">
+              <i class="fa-solid fa-certificate text-emerald-600"></i> ORCID / Scopus
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <div id="tab-content-scholar" class="acad-tab-content fade-in">
+              <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8">
+                <div>
+                  <span class="text-xs font-bold text-gold-dark bg-gold-soft px-3 py-1 rounded-full">جوجل سكولار</span>
+                  <h3 class="text-2xl font-bold text-navy mt-2">Google Scholar</h3>
+                  <p class="text-slate-600 mt-1">مؤشرات الاستشهادات العلمية والأبحاث المحكّمة في أصول التربية والتعليم العالي.</p>
+                </div>
+                <a id="link-scholar" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm flex items-center gap-2 shadow transition shrink-0">
+                  فتح الملف على Google Scholar <i class="fa-solid fa-up-right-from-square text-gold"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-navy" id="metric-scholar-citations">1,450+</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">الاستشهادات العلمية</div>
+                </div>
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-gold-dark" id="metric-scholar-pubs">65+</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">بحث ودراسة منشورة</div>
+                </div>
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-navy" id="metric-scholar-hindex">21</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">مؤشر h-index</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-content-researchgate" class="acad-tab-content hidden fade-in">
+              <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8">
+                <div>
+                  <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">ريسيرش جيت</span>
+                  <h3 class="text-2xl font-bold text-navy mt-2">ResearchGate</h3>
+                  <p class="text-slate-600 mt-1">البوابة البحثية للتواصل الأكاديمي ومشاركة الأوراق العلمية والملخصات.</p>
+                </div>
+                <a id="link-researchgate" href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm flex items-center gap-2 shadow transition shrink-0">
+                  فتح الملف على ResearchGate <i class="fa-solid fa-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-teal-700" id="metric-rg-reads">12,800+</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">عدد القراءات</div>
+                </div>
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-navy" id="metric-rg-pubs">52</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">منشور بحثي</div>
+                </div>
+                <div class="bg-offwhite border border-slate-200 rounded-xl p-5 text-center">
+                  <div class="text-3xl font-extrabold text-teal-700" id="metric-rg-recs">420+</div>
+                  <div class="text-sm text-slate-500 font-medium mt-1">التوصيات والمتابعون</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-content-orcid" class="acad-tab-content hidden fade-in">
+              <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8">
+                <div>
+                  <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">ORCID &amp; Scopus</span>
+                  <h3 class="text-2xl font-bold text-navy mt-2">ORCID / Scopus</h3>
+                  <p class="text-slate-600 mt-1">الهوية البحثية الرقمية وسجل النشر في المجلات المصنفة عالمياً.</p>
+                </div>
+                <a id="link-orcid" href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center gap-2 shadow transition shrink-0">
+                  فتح الملف على ORCID <i class="fa-solid fa-up-right-from-square"></i>
+                </a>
+              </div>
+              <div class="bg-offwhite border border-slate-200 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <div class="font-bold text-navy text-lg">معرّف الباحث الرقمي (ORCID ID)</div>
+                  <div class="text-slate-600 text-sm font-mono mt-1" id="metric-orcid-id">0000-0000-0000-0000</div>
+                </div>
+                <div class="text-sm text-emerald-700 font-bold bg-emerald-50 px-4 py-2 rounded-lg">
+                  <i class="fa-solid fa-circle-check ml-1"></i> موثّق ضمن قواعد البيانات الدولية
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-blog" class="view-section hidden fade-in py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-navy text-white rounded-2xl p-8 sm:p-10 mb-8 border-b-4 border-gold shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h1 class="font-amiri text-3xl sm:text-4xl font-bold mb-2">المدونة والمقالات</h1>
+            <p class="text-slate-300">مقالات تربوية، قضايا التعليم العالي، فكر، وشعر وأدب.</p>
+          </div>
+          <div class="w-full md:w-80 relative">
+            <input type="text" id="blog-search" oninput="renderBlogArticles()" placeholder="ابحث في المقالات..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-navy-light border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-gold" />
+            <i class="fa-solid fa-magnifying-glass text-gold absolute right-4 top-1/2 -translate-y-1/2"></i>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-8">
+          <button onclick="setBlogCategory('الكل')" data-cat="الكل" class="cat-pill px-4 py-2 rounded-full text-sm font-bold bg-navy text-white transition">الكل</button>
+          <button onclick="setBlogCategory('أصول التربية')" data-cat="أصول التربية" class="cat-pill px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-gold transition">أصول التربية</button>
+          <button onclick="setBlogCategory('التعليم العالي')" data-cat="التعليم العالي" class="cat-pill px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-gold transition">التعليم العالي</button>
+          <button onclick="setBlogCategory('مقالات عامة')" data-cat="مقالات عامة" class="cat-pill px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-gold transition">مقالات عامة</button>
+          <button onclick="setBlogCategory('شعر وأدب')" data-cat="شعر وأدب" class="cat-pill px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-gold transition">شعر وأدب</button>
+        </div>
+
+        <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="view-cv" class="view-section hidden fade-in py-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 no-print">
+          <button onclick="switchView('home')" class="text-slate-600 hover:text-navy font-bold text-sm flex items-center gap-2">
+            <i class="fa-solid fa-arrow-right"></i> العودة للرئيسية
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm flex items-center gap-2 shadow transition">
+            <i class="fa-solid fa-print text-gold"></i> طباعة / تحميل PDF
+          </button>
+        </div>
+
+        <div id="cv-paper" class="bg-white rounded-2xl border border-slate-200 shadow-lg p-8 sm:p-12 space-y-8">
+          <div class="border-b-2 border-gold pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-navy" id="cv-name">الأستاذ الدكتور محمد سلمان فياض الخزاعلة</h1>
+              <p class="text-gold-dark font-bold text-lg mt-1" id="cv-specialty">أستاذ دكتور في أصول التربية</p>
+            </div>
+            <div class="text-sm text-slate-500">
+              <div class="font-bold text-navy">السيرة الذاتية الأكاديمية</div>
+              <div id="cv-email-display" dir="ltr" class="mt-1"></div>
+            </div>
+          </div>
+          <div id="cv-content-body" class="text-slate-700 leading-loose whitespace-pre-line text-base sm:text-lg space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="if(event.target===this) closeArticleModal()">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="bg-navy text-white px-6 py-5 flex items-start justify-between gap-4 border-b-2 border-gold">
+        <div>
+          <span id="modal-cat" class="inline-block px-3 py-1 rounded-full bg-gold text-white text-xs font-bold mb-2"></span>
+          <h3 id="modal-title" class="font-amiri text-2xl sm:text-3xl font-bold leading-snug"></h3>
+          <div class="text-slate-300 text-xs mt-2 flex items-center gap-4">
+            <span id="modal-date"></span>
+            <span id="modal-readtime"></span>
+          </div>
+        </div>
+        <button onclick="closeArticleModal()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-light transition shrink-0" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1">
+        <div id="modal-content" class="text-slate-800 leading-loose text-base sm:text-lg whitespace-pre-line"></div>
+      </div>
+      <div class="bg-offwhite px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+        <div class="text-sm font-bold text-navy" id="modal-author">بقلم: الأستاذ الدكتور محمد سلمان فياض الخزاعلة</div>
+        <button onclick="closeArticleModal()" class="px-5 py-2 rounded-xl bg-navy text-white text-sm font-bold hover:bg-navy-light transition">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-navy text-slate-300 border-t-4 border-gold mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="text-center md:text-right">
+          <div id="footer-name" class="font-amiri text-2xl font-bold text-white">الأستاذ الدكتور محمد سلمان فياض الخزاعلة</div>
+          <div id="footer-specialty" class="text-gold text-sm mt-1">أستاذ دكتور في أصول التربية</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="footer-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a id="footer-twitter" href="#" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-white flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a id="footer-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-white flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a id="footer-youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          <a id="footer-email" href="mailto:info@example.com" aria-label="Email" class="w-10 h-10 rounded-full bg-navy-light hover:bg-gold text-white flex items-center justify-center transition"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-sm text-slate-400">
+        © 2026 الأستاذ الدكتور محمد سلمان فياض الخزاعلة — جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCj79sepbexeMYKJVdIg2QKjGeNgm700Ww",
+      authDomain: "prof-8ce5b.firebaseapp.com",
+      projectId: "prof-8ce5b",
+      storageBucket: "prof-8ce5b.firebasestorage.app",
+      messagingSenderId: "888397530882",
+      appId: "1:888397530882:web:5322b148ca45f7d1a5e41b",
+      measurementId: "G-4G3QJH793X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const articlesCol = collection(db, 'articles');
+    const profileDocRef = doc(db, 'settings', 'profile');
+
+    const FALLBACK_ARTICLES = [
+      {
+        id: 'default-1',
+        title: 'حوكمة الجامعات العربية في ضوء معايير الجودة والاعتماد العالمي',
+        category: 'التعليم العالي',
+        date: '2026-12-10',
+        summary: 'رؤية تربوية وإدارية لتطوير منظومة الحوكمة داخل مؤسسات التعليم العالي بما يعزز التنافسية والإبداع الأكاديمي.',
+        content: 'تمثل حوكمة الجامعات حجر الزاوية في بناء مؤسسات تعليمية قادرة على مواكبة المتغيرات المتسارعة في عصر المعرفة.\n\nإن تطبيق مبادئ الشفافية والمساءلة والمشاركة الفاعلة يسهم بشكل مباشر في رفع كفاءة الأداء المؤسسي، وتحسين مخرجات البحث العلمي، وتعزيز مكانة الجامعات العربية في التصنيفات الدولية.'
+      },
+      {
+        id: 'default-2',
+        title: 'أصول التربية وبناء الهوية الثقافية لدى الأجيال المعاصرة',
+        category: 'أصول التربية',
+        date: '2026-11-28',
+        summary: 'كيف تسهم الفلسفة التربوية الأصيلة في تحصين الأبناء فكرياً وقيمياً وسط الانفتاح الرقمي العالمي؟',
+        content: 'في ظل الانفتاح التقني والثقافي غير المسبوق، تبرز أهمية أصول التربية كمنهجية متكاملة تحفظ للناشئة توازنهم الفكري والأخلاقي.\n\nليست التربية مجرد نقل للمعلومات، بل هي عملية بناء للإنسان الواعي بجذوره الحضارية، والمنفتح في الوقت ذاته على علوم العصر وأدواته.'
+      },
+      {
+        id: 'default-3',
+        title: 'الرسالة السامية للمعلم الجامعي في عصر الذكاء الاصطناعي',
+        category: 'مقالات عامة',
+        date: '2026-11-15',
+        summary: 'تأملات في دور الأستاذ الجامعي كموجه فكري وملهم قيمي لا يمكن للتقنية أن تحل محله.',
+        content: 'رغم التطور الهائل في أدوات الذكاء الاصطناعي والتعليم الرقمي، يبقى الأستاذ الجامعي ركيزة أساسية في غرس قيم البحث العلمي النزيه، والتفكير النقدي، وبناء الشخصية الأكاديمية المتزنة.'
+      }
+    ];
+
+    const FALLBACK_PROFILE = {
+      name: 'الأستاذ الدكتور محمد سلمان فياض الخزاعلة',
+      specialty: 'أستاذ دكتور في أصول التربية',
+      bio: 'أكاديمي وباحث متخصص في أصول التربية وفلسفة التعليم العالي وحوكمته، له إسهامات بحثية واسعة في المجلات المحكّمة العالمية، إلى جانب كتابة المقالات الفكرية والتربوية والشعر العربي الأصيل.',
+      photoUrl: 'https://placehold.co/400x480/1E293B/C5A059?text=أ.د.+محمد+الخزاعلة',
+      cvContent: 'أولاً: المؤهلات العلمية\n• دكتوراه الفلسفة في أصول التربية.\n• ماجستير في أصول التربية.\n• بكالوريوس في التربية.\n\nثانياً: المناصب والخبرات الأكاديمية\n• أستاذ دكتور في أصول التربية — عضو هيئة تدريس وباحث أكاديمي.\n• الإشراف والمناقشة للعديد من رسائل الماجستير وأطروحات الدكتوراه.\n\nثالثاً: الاهتمامات البحثية\n• أصول التربية وفلسفة التعليم العالي.\n• حوكمة الجامعات والجودة والاعتماد الأكاديمي.\n• القيم التربوية والمواطنة.\n\nرابعاً: الأبحاث والمؤلفات\n• أكثر من 65 بحثاً علمياً محكّماً منشوراً في مجلات عربية وعالمية مصنفة.\n• عدد من المؤلفات الجامعية المتخصصة في أصول التربية.',
+      scholarUrl: 'https://scholar.google.com',
+      scholarCitations: '1,450+',
+      scholarPubs: '65+',
+      scholarHindex: '21',
+      rgUrl: 'https://www.researchgate.net',
+      rgReads: '12,800+',
+      rgPubs: '52',
+      rgRecs: '420+',
+      orcidUrl: 'https://orcid.org',
+      orcidId: '0000-0000-0000-0000',
+      email: 'info@example.com',
+      linkedin: '#',
+      facebook: '#',
+      twitter: '#',
+      youtube: '#'
+    };
+
+    let articles = [...FALLBACK_ARTICLES];
+    let profile = { ...FALLBACK_PROFILE };
+    let currentCategory = 'الكل';
+
+    window.switchView = (view) => {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${view}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.nav === view) {
+          b.classList.add('text-white', 'bg-gold/20', 'border-gold/40');
+          b.classList.remove('text-slate-200', 'border-transparent');
+        } else {
+          b.classList.remove('text-white', 'bg-gold/20', 'border-gold/40');
+          b.classList.add('text-slate-200', 'border-transparent');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.goToPlatforms = () => {
+      window.switchView('home');
+      setTimeout(() => document.getElementById('platforms-section')?.scrollIntoView({ behavior: 'smooth' }), 120);
+    };
+
+    window.toggleMobileMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+
+    window.switchAcademicTab = (tab) => {
+      document.querySelectorAll('.acad-tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(`tab-content-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.acad-tab-btn').forEach(b => {
+        b.classList.remove('border-gold', 'text-navy', 'bg-white');
+        b.classList.add('border-transparent', 'text-slate-600');
+      });
+      document.getElementById(`tab-btn-${tab}`).classList.add('border-gold', 'text-navy', 'bg-white');
+      document.getElementById(`tab-btn-${tab}`).classList.remove('border-transparent', 'text-slate-600');
+    };
+
+    function calcReadTime(text) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+      return `${Math.max(1, Math.ceil(words / 180))} دقائق للقراءة`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderProfile() {
+      document.getElementById('nav-brand-name').textContent = profile.name;
+      document.getElementById('nav-brand-specialty').textContent = profile.specialty;
+      document.getElementById('hero-name').textContent = profile.name;
+      document.getElementById('hero-specialty').textContent = profile.specialty;
+      document.getElementById('hero-bio').textContent = profile.bio;
+      document.getElementById('hero-photo').src = profile.photoUrl || FALLBACK_PROFILE.photoUrl;
+      document.getElementById('cv-name').textContent = profile.name;
+      document.getElementById('cv-specialty').textContent = profile.specialty;
+      document.getElementById('cv-email-display').textContent = profile.email || '';
+      document.getElementById('cv-content-body').textContent = profile.cvContent || FALLBACK_PROFILE.cvContent;
+      document.getElementById('footer-name').textContent = profile.name;
+      document.getElementById('footer-specialty').textContent = profile.specialty;
+      document.getElementById('modal-author').textContent = `بقلم: ${profile.name}`;
+
+      document.getElementById('link-scholar').href = profile.scholarUrl || '#';
+      document.getElementById('metric-scholar-citations').textContent = profile.scholarCitations || '0';
+      document.getElementById('metric-scholar-pubs').textContent = profile.scholarPubs || '0';
+      document.getElementById('metric-scholar-hindex').textContent = profile.scholarHindex || '0';
+      document.getElementById('link-researchgate').href = profile.rgUrl || '#';
+      document.getElementById('metric-rg-reads').textContent = profile.rgReads || '0';
+      document.getElementById('metric-rg-pubs').textContent = profile.rgPubs || '0';
+      document.getElementById('metric-rg-recs').textContent = profile.rgRecs || '0';
+      document.getElementById('link-orcid').href = profile.orcidUrl || '#';
+      document.getElementById('metric-orcid-id').textContent = profile.orcidId || '';
+
+      document.getElementById('footer-facebook').href = profile.facebook || '#';
+      document.getElementById('footer-twitter').href = profile.twitter || '#';
+      document.getElementById('footer-linkedin').href = profile.linkedin || '#';
+      document.getElementById('footer-youtube').href = profile.youtube || '#';
+      document.getElementById('footer-email').href = `mailto:${profile.email || 'info@example.com'}`;
+    }
+
+    function renderHomeStrip() {
+      const strip = document.getElementById('home-articles-strip');
+      strip.innerHTML = articles.slice(0, 3).map(art => `
+        <article onclick="openArticleModal('${escapeHtml(art.id)}')" class="min-w-[280px] md:min-w-0 snap-start bg-white rounded-2xl border border-slate-200 hover:border-gold p-5 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-gold-soft text-gold-dark text-xs font-bold">${escapeHtml(art.category)}</span>
+              <span class="text-xs text-slate-400">${escapeHtml(art.date)}</span>
+            </div>
+            <h3 class="font-amiri text-xl font-bold text-navy group-hover:text-gold-dark transition mb-2 leading-snug">${escapeHtml(art.title)}</h3>
+            <p class="text-slate-600 text-sm line-clamp-2">${escapeHtml(art.summary)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-gold-dark">
+            <span>اقرأ المقال كاملاً</span>
+            <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.setBlogCategory = (cat) => {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        if (p.dataset.cat === cat) {
+          p.classList.add('bg-navy', 'text-white');
+          p.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+        } else {
+          p.classList.remove('bg-navy', 'text-white');
+          p.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+        }
+      });
+      window.renderBlogArticles();
+    };
+
+    window.renderBlogArticles = () => {
+      const q = (document.getElementById('blog-search')?.value || '').trim().toLowerCase();
+      const filtered = articles.filter(a => {
+        const matchCat = currentCategory === 'الكل' || a.category === currentCategory;
+        const matchQ = (a.title || '').toLowerCase().includes(q) || (a.summary || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('blog-grid');
+      grid.innerHTML = filtered.length ? filtered.map(art => `
+        <article class="bg-white rounded-2xl border border-slate-200 hover:border-gold shadow-sm hover:shadow-md transition p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-gold-soft text-gold-dark text-xs font-bold">${escapeHtml(art.category)}</span>
+              <span class="text-xs text-slate-400">${escapeHtml(art.date)}</span>
+            </div>
+            <h3 class="font-amiri text-2xl font-bold text-navy mb-2">${escapeHtml(art.title)}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">${escapeHtml(art.summary)}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-400"><i class="fa-regular fa-clock ml-1"></i>${calcReadTime(art.content)}</span>
+            <button onclick="openArticleModal('${escapeHtml(art.id)}')" class="px-4 py-2 rounded-lg bg-navy hover:bg-gold text-white text-xs font-bold transition">اقرأ المقال</button>
+          </div>
+        </article>
+      `).join('') : `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500">لا توجد مقالات مطابقة لبحثك.</div>`;
+    };
+
+    window.openArticleModal = (id) => {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById('modal-cat').textContent = art.category || '';
+      document.getElementById('modal-title').textContent = art.title || '';
+      document.getElementById('modal-date').innerHTML = `<i class="fa-regular fa-calendar ml-1"></i> ${escapeHtml(art.date)}`;
+      document.getElementById('modal-readtime').innerHTML = `<i class="fa-regular fa-clock ml-1"></i> ${calcReadTime(art.content)}`;
+      document.getElementById('modal-content').textContent = art.content || '';
+      document.getElementById('article-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeArticleModal = () => {
+      document.getElementById('article-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    renderProfile();
+    renderHomeStrip();
+    window.renderBlogArticles();
+
+    onSnapshot(query(articlesCol, orderBy('createdAt', 'desc')), (snap) => {
+      articles = !snap.empty ? snap.docs.map(d => ({ id: d.id, ...d.data() })) : [...FALLBACK_ARTICLES];
+      renderHomeStrip();
+      window.renderBlogArticles();
+    }, (err) => console.error('Articles listener error:', err));
+
+    onSnapshot(profileDocRef, (snap) => {
+      if (snap.exists()) {
+        profile = { ...FALLBACK_PROFILE, ...snap.data() };
+        renderProfile();
+      }
+    }, (err) => console.error('Profile listener error:', err));
+  </script>
+</body>
+</html>
